@@ -1,5 +1,25 @@
-data/*.db
+# Databases and raw extracts (the four DPD zips in data/raw/ are tracked on purpose)
+*.db
+*.sqlite
+data/raw/*.txt
+data/raw/*.csv
+
+# Python
 __pycache__/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Generated media and graph output
+*.mp4
+*.webm
+graphify-out/
+
+# Editor and agent folders
+.codex/
+.vscode/
+
+# Word documents
 *.docx
 
 # Local files
