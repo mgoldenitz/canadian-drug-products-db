@@ -1,0 +1,5 @@
+# Lint settings. Only the default error checks are on (pyflakes and pycodestyle errors).
+line-length = 120
+
+[lint]
+select = ["E4", "E7", "E9", "F"]
