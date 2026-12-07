@@ -14,7 +14,7 @@ Health Canada gives each strength and form of a drug its own DIN, so a company s
 
 Generic manufacturers hold the most prescription drugs. Apotex has the most drug lines (429, from 1,310 DINs), followed by Pharmascience (381), Teva Canada (371), Sandoz Canada (352) and Jamp Pharma (294). Teva Canada has the most DINs (1,389) because it files more strengths per drug (3.7 DINs per line against Apotex's 3.1). Pfizer Canada, with 194 lines, is the only brand-name company in the top ten.
 
-![Top companies](images/top_companies_rx.png)
+![Top companies](docs/images/top_companies_rx.png)
 
 The company with the most new prescription drug lines has changed over time: Sandoz Canada in 2000-04, Teva Canada in 2005-09, Sanis Health in 2010-14, Apotex in 2015-19 and Jamp Pharma in 2020-24. The top ten companies held 36% of new lines in 1995-99, 48% in 2005-09 and 41% in 2020-24 (Herfindahl-Hirschman index 193, 297 and 276).
 
@@ -22,13 +22,13 @@ The company with the most new prescription drug lines has changed over time: San
 
 Counting all DINs, dermatologicals are the largest ATC group (9,509 products, 21.5%), but 8,855 of those are non-prescription items such as sunscreens and skin creams; Procter & Gamble, Avon and Johnson & Johnson hold the most. Among prescription DINs, nervous system drugs lead with 6,643 (27.2%), followed by cardiovascular drugs (4,592, 18.8%), anti-infectives (2,653, 10.8%) and cancer and immune drugs (2,206, 9.0%).
 
-![Therapeutic areas](images/therapeutic_areas_rx.png)
+![Therapeutic areas](docs/images/therapeutic_areas_rx.png)
 
 ### Psychiatric drugs
 
 The DPD has 3,895 psychiatric DINs (ATC N05 and N06). Counted as DINs, psychiatric drugs rose from 15% of new prescription products in 1995-2004 to 21% in 2005-09, then fell to 12% in 2020-24. Most of the 2005-09 peak is extra strengths: generic risperidone, quetiapine and olanzapine added 254 DINs in those five years. Counted as drug lines, the psychiatric share held at 12% to 14% from 1995 to 2009 and then fell to 7% in 2020-24.
 
-![Psychiatric share](images/psych_share_rx.png)
+![Psychiatric share](docs/images/psych_share_rx.png)
 
 The mix within psychiatric drug lines changed in four ways:
 
@@ -37,7 +37,7 @@ The mix within psychiatric drug lines changed in four ways:
 3. Antipsychotics jumped from 5% of new lines in 2000-04 to 36% in 2005-09, as generic risperidone, olanzapine and quetiapine arrived.
 4. ADHD drugs were 5% to 6% of new lines from 1990 to 2014, 12% in 2015-19 and 21% in 2020-24. Lisdexamfetamine (Vyvanse and its generics) accounted for 67 of the 115 new ADHD DINs in 2020-24. Of the 368 ADHD DINs ever listed, 219 are on the market today.
 
-![Psychiatric class mix](images/psych_class_mix.png)
+![Psychiatric class mix](docs/images/psych_class_mix.png)
 
 New psychiatric substances have slowed. Canada saw 25 new psychiatric substances in the 1990s (including sertraline, risperidone, olanzapine and quetiapine), 18 in the 2000s, 8 in the 2010s and 9 so far in the 2020s. Recent ones include esketamine (2020), the orexin-blocking sleep drugs lemborexant (2020) and daridorexant (2023), zuranolone (2025), and the Alzheimer's antibodies lecanemab (2025) and donanemab (2026). The most copied psychiatric drugs are olanzapine (278 DINs from 33 companies), quetiapine (236 from 33) and risperidone (230 from 29).
 
@@ -45,21 +45,21 @@ Ketamine and esketamine appear in 14 human products (`14_esketamine_ketamine.sql
 
 ## Power BI report
 
-The Power BI report (`powerbi/canadian-drug-products-db.pbix`, also exported as [a PDF](powerbi/canadian-drug-products-db.pdf)) has four pages built from the CSVs in `powerbi/`.
+The Power BI report (`dashboard/canadian-drug-products-db.pbix`, also exported as [a PDF](dashboard/canadian-drug-products-db.pdf)) has four pages built from the CSVs in `powerbi/`.
 
-![Power BI: companies](images/powerbi_companies.png)
+![Power BI: companies](docs/images/powerbi_companies.png)
 
 The Companies page ranks the top 10 companies by prescription drug lines, with a dropdown to limit it to one five-year period.
 
-![Power BI: therapeutic areas](images/powerbi_therapeutic_areas.png)
+![Power BI: therapeutic areas](docs/images/powerbi_therapeutic_areas.png)
 
 The Therapeutic areas page shows new drug lines by area and five-year period as a heatmap, above total prescription products by area.
 
-![Power BI: psychiatric drugs](images/powerbi_psychiatric_drugs.png)
+![Power BI: psychiatric drugs](docs/images/powerbi_psychiatric_drugs.png)
 
 The Psychiatric drugs page shows the psychiatric share of new prescription drug lines and the mix of classes from 1970 on.
 
-![Power BI: ketamine and esketamine](images/powerbi_ketamine.png)
+![Power BI: ketamine and esketamine](docs/images/powerbi_ketamine.png)
 
 The last page lists the 14 ketamine and esketamine products.
 
@@ -95,7 +95,7 @@ Lookup tables added by the build: `atc_level1` (WHO ATC main groups), `psych_cla
 # Put the four zips in data/raw/, then:
 python scripts/01_build_database.py
 python scripts/02_run_queries.py      # writes results/*.csv
-python scripts/03_make_charts.py      # writes images/*.png (needs matplotlib)
+python scripts/03_make_charts.py      # writes docs/images/*.png (needs matplotlib)
 python scripts/04_export_powerbi.py   # writes powerbi/*.csv
 ```
 
@@ -125,15 +125,15 @@ The Power BI report is built from the CSVs in `powerbi/`; `powerbi/POWERBI_STEPS
 
 ## Diagrams
 
-![Database schema](images/diagram-erd.svg)
+![Database schema](docs/images/diagram-erd.svg)
 
 The tables in dpd.db and their keys.
 
-![Data flow](images/diagram-dataflow.svg)
+![Data flow](docs/images/diagram-dataflow.svg)
 
 Health Canada DPD extracts to SQLite, SQL results and Power BI.
 
-![SQL files](images/diagram-sql-tree.svg)
+![SQL files](docs/images/diagram-sql-tree.svg)
 
 The files in sql/. The groups come from the file names.
 
