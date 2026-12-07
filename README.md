@@ -69,6 +69,8 @@ Health Canada, Drug Product Database data extracts, downloaded 26 October 2026 f
 
 Contains information licensed under the Open Government Licence – Canada.
 
+The code is licensed under the MIT License (see `LICENSE`). Each data source keeps its own licence and terms; for the DPD, that is the Open Government Licence – Canada above.
+
 ## Definitions
 
 A product is one DPD record (one drug identification number, or DIN). The same drug sold by ten companies in three strengths counts as thirty DINs. A drug line is one company's products with the same ATC code (view `v_line`), so the same example counts as ten lines. A line's date is the date of its earliest DIN. Neither count measures sales.
