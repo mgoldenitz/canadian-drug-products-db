@@ -10,9 +10,9 @@ The analysis set is human drugs with an ATC code, excluding homeopathic products
 
 Psychiatric drugs are products with an ATC code in N05 (psycholeptics) or N06 (psychoanaleptics): antipsychotics (N05A), anxiolytics (N05B), hypnotics and sedatives (N05C), antidepressants (N06A), psychostimulants and ADHD drugs (N06B), combinations (N06C) and anti-dementia drugs (N06D). Lithium (N05AN) falls under antipsychotics in this scheme. Drugs used in psychiatry that sit elsewhere in the ATC system are left out, such as clonidine for ADHD (C02) and naltrexone for alcohol use disorder (N07). A substance is an ATC level 5 code, so salt forms of one drug count together.
 
-A product's date is the earliest date in its status history. Dates before mid-1996 are year-only: they are MARKETED dates recorded as 31 December. From July 1996 on, records have exact dates, and most start with an APPROVED status. `02b_date_checks.sql` looks for a pile-up when the format changed and finds none on a single day: the most products sharing one exact date is 57 (15 August 1997). Yearly counts do peak in 1997, with 1,779 products against 1,335 in 1996 and 1,462 in 1998, spread across every month. That peak raises the 1995-99 counts, so the results compare shares within each period, not raw counts. The DPD records almost no cancellations before 1996: 7 products have a cancellation date before 1996, against 1,710 in 1996 and 3,143 in 1997. Products withdrawn before mid-1996 are therefore missing, and every product dated before 1996 was still on the market in 1996. Results for periods before 1996 describe those surviving products, grouped by the year they first went on sale, and undercount the drugs actually approved at the time. The charts shade these periods. The last period, 2025-26, covers about 22 months.
+A product's date is the earliest date in its status history. Most dates before mid-1996 are year-only: they are MARKETED dates recorded as 31 December. 287 products dated before 1996 have an exact date (`02b_date_checks.sql`). From July 1996 on, records have exact dates, and most start with an APPROVED status. `02b_date_checks.sql` looks for a pile-up when the format changed and finds none on a single day: the most products sharing one exact date is 57 (15 August 1997). Yearly counts do peak in 1997, with 1,779 products against 1,335 in 1996 and 1,462 in 1998, spread across every month (`02d_early_history_checks.sql`). That peak raises the 1995-99 counts, so the results compare shares within each period, not raw counts. The DPD records almost no cancellations before 1996: 7 products have a cancellation date before 1996, against 1,710 in 1996 and 3,143 in 1997 (all product classes, `02d_early_history_checks.sql`). Products withdrawn before mid-1996 are therefore missing, and all but 6 of the 11,587 products dated before 1996 were still on the market in 1996. Results for periods before 1996 describe those surviving products, grouped by the year they first went on sale, and undercount the drugs actually approved at the time. The charts shade these periods. The last period, 2025-26, covers about 22 months.
 
-Company names are grouped by removing punctuation and legal-form words (Inc, ULC, Ltd and similar), so "Pfizer Canada Inc." and "PFIZER CANADA ULC" count as one company. Mergers are not combined: Novopharm, which Teva bought in 2000 and later renamed Teva Canada, still appears separately with 273 prescription products, none marketed today. The company on a record is its current or last DIN owner, so an old brand can appear under the company that owns it now (olanzapine's first product is listed under Cheplapharm, not Eli Lilly).
+Company names are grouped by removing punctuation and legal-form words (Inc, ULC, Ltd and similar), so "Pfizer Canada Inc." and "PFIZER CANADA ULC" count as one company. Mergers are not combined: Novopharm, which Teva bought and later renamed Teva Canada, still appears separately with 273 prescription products, none marketed today. The company on a record is its current or last DIN owner, so an old brand can appear under the company that owns it now (olanzapine's first product is listed under Cheplapharm, not Eli Lilly).
 
 ## Checks
 
@@ -32,6 +32,7 @@ Lookup tables added by the build: `atc_level1` (WHO ATC main groups), `psych_cla
 - `02_data_checks.sql`: Products missing a company, ATC code or date, and the size of the analysis set.
 - `02b_date_checks.sql`: Products per first year, year-only dates and the largest same-day count.
 - `02c_null_profile.sql`: Share of NULL values in every column of the DPD tables.
+- `02d_early_history_checks.sql`: Cancellation dates up to 1997 and 1997 products by month.
 - `03_top_companies.sql`: Companies with the most products.
 - `03b_top_companies_rx.sql`: Companies with the most prescription drug lines and DINs.
 - `04_therapeutic_areas.sql`: Products by ATC main group, prescription and non-prescription.
@@ -45,18 +46,19 @@ Lookup tables added by the build: `atc_level1` (WHO ATC main groups), `psych_cla
 - `12_psych_status.sql`: Current status of psychiatric products by class.
 - `13_psych_new_substances_by_decade.sql`: New psychiatric substances per decade.
 - `14_esketamine_ketamine.sql`: Every human ketamine and esketamine product, from the drug lookup view.
+- `15_psych_generic_waves.sql`: New DINs for the antipsychotic generics of 2005-09 and lisdexamfetamine in 2020-24.
 
 ## Diagrams
 
-![Database schema](docs/images/diagram-erd.svg)
+![Database schema](images/diagram-erd.svg)
 
 The tables in dpd.db and their keys.
 
-![Data flow](docs/images/diagram-dataflow.svg)
+![Data flow](images/diagram-dataflow.svg)
 
 Health Canada DPD extracts to SQLite, SQL results and Power BI.
 
-![SQL files](docs/images/diagram-sql-tree.svg)
+![SQL files](images/diagram-sql-tree.svg)
 
 The files in sql/. The groups come from the file names.
 

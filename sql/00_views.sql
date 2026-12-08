@@ -78,7 +78,7 @@ SELECT * FROM v_human WHERE atc_code IS NOT NULL AND is_homeopathic = 0;
 -- One row per drug line: a company's products with the same ATC code, so the
 -- 25, 50 and 100 mg DINs of one company's sertraline count once. first_date is
 -- the line's earliest product; is_rx is set if any product in the line is
--- prescription.
+-- prescription, and rx_dins counts only the prescription DINs.
 DROP VIEW IF EXISTS v_line;
 CREATE VIEW v_line AS
 SELECT
@@ -90,6 +90,7 @@ SELECT
     is_psych,
     MAX(is_rx) AS is_rx,
     COUNT(*) AS dins,
+    SUM(is_rx) AS rx_dins,
     MAX(extract = 'marketed') AS marketed_now,
     MIN(first_date) AS first_date,
     CAST(substr(MIN(first_date), 1, 4) AS INTEGER) AS first_year,

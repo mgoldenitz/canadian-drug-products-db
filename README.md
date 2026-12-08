@@ -12,7 +12,7 @@ Health Canada gives each strength and form of a drug its own DIN, so a company s
 
 ### Companies
 
-Generic manufacturers hold the most prescription drugs. Apotex has the most drug lines (429, from 1,310 DINs), followed by Pharmascience (381), Teva Canada (371), Sandoz Canada (352) and Jamp Pharma (294). Teva Canada has the most DINs (1,389) because it files more strengths per drug (3.7 DINs per line against Apotex's 3.1). Pfizer Canada, with 194 lines, is the only brand-name company in the top ten.
+Generic manufacturers hold the most prescription drugs. Apotex has the most drug lines (429, from 1,270 prescription DINs), followed by Pharmascience (381), Teva Canada (371), Sandoz Canada (352) and Jamp Pharma (294). Teva Canada has the most prescription DINs (1,372) because it files more strengths per drug (3.7 DINs per line against Apotex's 3.0). Pfizer Canada, with 194 lines, is the only brand-name company in the top ten.
 
 ![Top companies](docs/images/top_companies_rx.png)
 
@@ -26,11 +26,11 @@ Counting all DINs, dermatologicals are the largest ATC group (9,509 products, 21
 
 ### Psychiatric drugs
 
-The DPD has 3,895 psychiatric DINs (ATC N05 and N06). Counted as DINs, psychiatric drugs made up 15% of new prescription products in 1995-2004 (448 of 2,983 in 1995-99 and 285 of 1,874 in 2000-04), 21% in 2005-09 (553 of 2,634) and 12% in 2020-24 (402 of 3,287). Most of the 2005-09 peak is extra strengths: generic risperidone, quetiapine and olanzapine added 254 DINs in those five years. Counted as drug lines, the psychiatric share held at 12% to 14% from 1995 to 2009 and then fell to 7% in 2020-24 (87 of 1,186 new lines).
+The DPD has 3,895 psychiatric DINs (ATC N05 and N06). Counted as DINs, psychiatric drugs made up 15% of new prescription products in 1995-2004 (448 of 2,983 in 1995-99 and 285 of 1,874 in 2000-04), 21% in 2005-09 (553 of 2,634) and 12% in 2020-24 (402 of 3,287). Most of the 2005-09 peak is extra strengths: generic risperidone, quetiapine and olanzapine added 254 DINs in those five years (`sql/15_psych_generic_waves.sql`). Counted as drug lines, the psychiatric share held at 12% to 14% from 1995 to 2009 and then fell to 7% in 2020-24 (87 of 1,186 new lines).
 
 ![Psychiatric share](docs/images/psych_share_rx.png)
 
-The mix within psychiatric drug lines changed in four ways. Anxiolytics, mostly benzodiazepines, were 17% to 38% of new psychiatric lines from 1965 to 1999 (before 1996, surviving products only). Since 2005 they have been under 7%. Antidepressants have been the largest class in every period since 1990, peaking at 56% of new lines in 2000-04, when generic paroxetine, sertraline and citalopram arrived. Antipsychotics jumped from 5% of new lines in 2000-04 to 36% in 2005-09, as generic risperidone, olanzapine and quetiapine arrived. ADHD drugs were 5% to 6% of new lines from 1990 to 2014, 12% in 2015-19 and 21% in 2020-24. Lisdexamfetamine (Vyvanse and its generics) accounted for 67 of the 115 new ADHD DINs in 2020-24. Of the 368 ADHD DINs ever listed, 219 are on the market today.
+The mix within psychiatric drug lines changed in four ways. Anxiolytics, mostly benzodiazepines, were 17% to 38% of new psychiatric lines from 1965 to 1999 (before 1996, surviving products only). Since 2005 they have been under 7%. Antidepressants have been the largest class in every period since 1990, peaking at 56% of new lines in 2000-04, when generic paroxetine, sertraline and citalopram arrived. Antipsychotics jumped from 5% of new lines in 2000-04 to 36% in 2005-09, as generic risperidone, olanzapine and quetiapine arrived. ADHD drugs were 5% to 6% of new lines from 1990 to 2014, 12% in 2015-19 and 21% in 2020-24. Lisdexamfetamine (Vyvanse and its generics) accounted for 67 of the 115 new ADHD DINs in 2020-24 (`sql/15_psych_generic_waves.sql`). Of the 368 ADHD DINs ever listed, 219 are on the market today.
 
 ![Psychiatric class mix](docs/images/psych_class_mix.png)
 
@@ -66,7 +66,7 @@ The last page lists the 14 ketamine and esketamine products.
 
 The counts are DINs and drug lines. They do not measure sales or use.
 
-Dates before mid-1996 are year-only, and the DPD records almost no cancellations before 1996. Products withdrawn before mid-1996 are therefore missing, so results for earlier periods describe products still sold in 1996. The charts shade these periods.
+Most dates before mid-1996 are year-only, and the DPD records almost no cancellations before 1996. Products withdrawn before mid-1996 are therefore missing, so results for earlier periods describe products still sold in 1996. The charts shade these periods.
 
 Companies are grouped by name. Mergers are not combined, and each product shows its current or last DIN owner.
 
@@ -76,7 +76,7 @@ The last period, 2025-26, covers about 22 months.
 
 ## Data
 
-Health Canada, Drug Product Database data extracts, downloaded 26 October 2026 from https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/drug-product-database/what-data-extract-drug-product-database.html. Four zip files, one per product status: marketed (`allfiles.zip`), approved but not yet marketed (`allfiles_ap.zip`), cancelled or inactive (`allfiles_ia.zip`) and dormant (`allfiles_dr.zip`). Each zip holds the same set of related files linked by `drug_code`: products, companies, active ingredients, status history, therapeutic class (ATC), dosage form, route, schedule, packaging, veterinary species and biosimilar flags.
+Health Canada, Drug Product Database data extracts, downloaded in October 2026 from https://www.canada.ca/en/health-canada/services/drugs-health-products/drug-products/drug-product-database/what-data-extract-drug-product-database.html. Four zip files, one per product status: marketed (`allfiles.zip`), approved but not yet marketed (`allfiles_ap.zip`), cancelled or inactive (`allfiles_ia.zip`) and dormant (`allfiles_dr.zip`). Each zip holds the same set of related files linked by `drug_code`: products, companies, active ingredients, status history, therapeutic class (ATC), dosage form, route, schedule, packaging, veterinary species and biosimilar flags.
 
 Contains information licensed under the Open Government Licence – Canada.
 
